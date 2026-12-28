@@ -90,6 +90,12 @@ Tip: you can ask for any pattern by name, for example "use an origin-aware menu 
 - **Fast response:** every tap gets visible feedback in under 400 ms.
 - **Frequency of use:** the more often something is used, the less it should animate.
 
+## Works well with
+
+- [SEO Scout](https://github.com/hypelust/seo-scout), for getting found on Google and in AI answers.
+- [Ads That Stick](https://github.com/hypelust/ads-that-stick), for social media ads people remember.
+- [Boost Your Mac](https://github.com/hypelust/boostyourmac), for a clean and quick Mac without a paid cleaner app.
+
 ## Contributing
 
 Suggestions are welcome through issues and pull requests. Keep the format the skill uses: a pattern name, a one-line rule and a concrete example, plus a CSS snippet or build hint where it helps.
