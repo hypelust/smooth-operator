@@ -23,6 +23,7 @@ Before any design work on a project, always ask the user: "What are the top thre
 - On every website, always apply wherever they fit: the UX basics (sections 6 and 7), shape and spacing (section 8), detail polish (section 9), the Unslop pass (section 10), loading and speed (section 12), phones (section 13) and real data (section 14). On dashboards and other data screens, also apply section 11. On landing pages, shops and company sites, also apply section 15. Motion patterns (sections 1 to 5) are picked per screen, with at most 1 or 2 signature animations.
 - Finish every build or edit with a details pass: run the Quick review checklist at the end of this skill and fix what it finds before handing the work over.
 - When reviewing (a live site, a URL, a screenshot or code): check it against the global rules, the always-on sections and each relevant pattern, and list concrete fixes using the pattern names below, most impactful first.
+- In a review, also say what already works, so it survives the changes, and mark each finding as "stops people", "slows people" or "polish". Match the stage: an early sketch gets feedback on the idea, a finished page gets feedback on the details.
 - When prompting another AI tool or briefing a developer: name the patterns explicitly (for example "use an origin-aware menu and a tab pill glide"), because tools produce plain motion unless the effect is named.
 - Write any copy or comments without em dashes or double dashes.
 
@@ -95,6 +96,17 @@ Example: pick a payment method, the amount screen slides in; tap back and the li
 **Fly to the cart**
 Rule: people miss a change that happens away from where they are looking, so connect the tap to the place that changed.
 Example: tap "Add to cart", a small copy of the photo travels to the cart icon in about 400 ms, and the count goes from 1 to 2 as it lands. The item is really added at the tap, not after the animation. With reduced motion, the cart icon pulses once instead.
+
+**Turn it over**
+Rule: when a thing has a real back, flip it to show that side, instead of opening a new window. Use it only for objects people know have two sides.
+Example: tap "Show code" on a payment card and the card turns to its back with the security code; a loyalty card turns to show its barcode.
+CSS: .card { transform-style: preserve-3d; transition: transform 400ms cubic-bezier(.22, 1, .36, 1); } .card.back-up { transform: rotateY(180deg); } .side { backface-visibility: hidden; } .side.back { transform: rotateY(180deg); }
+It turns on a tap, never only on hover, and the side facing away gets the inert attribute, so the keyboard and screen readers skip it.
+
+**Product switch**
+Rule: choosing another flavor, color or scent changes the product and the color around it in one move, in the direction of the choice. The name, price and button stay in their places.
+Example: go from strawberry to lime, the red can slides out left, the green can follows from the right, and the panel behind turns from red to green in about 350 ms.
+Preload the next picture, so the new product never arrives after its color. Check that the text is readable on every color.
 
 **Skeleton handoff**
 Rule: loading placeholders turn into the real content in place, with no hard swap.
@@ -230,8 +242,8 @@ Rule: a light sweep across text shows that something is working.
 Example: "Generating..." has a light shimmer passing across it until the result is ready.
 
 **Organic shimmer**
-Rule: loading shimmer can move in a soft, uneven wave so it feels alive rather than mechanical.
-Example: a placeholder glows with a slow, irregular wave instead of a straight repeating bar.
+Rule: loading shimmer is one soft, slow wave that moves in the reading direction, about 1.5 to 2 seconds per pass. No fast flicker and no blocks that pulse on and off.
+Example: a wide band of light drifts across the placeholders from left to right (right to left in Arabic). With reduced motion the blocks stay still.
 
 **Dropdown menu morph**
 Rule: the trigger and its menu behave like one object.
@@ -252,6 +264,16 @@ Example: hover "Learn more", the chevron opens into an arrow and nudges a few pi
 **Checkbox and checkmark draw**
 Rule: check marks draw themselves instead of appearing. For a success state, the circle closes first, then the tick draws inside it.
 Example: tick "Notify me", the check is drawn in one stroke in about 200 ms; after a payment, a circle closes around the centre and the tick draws itself.
+
+**Route draw**
+Rule: a line that follows a real path draws itself along that path once: a delivery route, a walk on a map, a signature.
+Example: open an order and the line runs from the warehouse to the van's place now, then the van appears at its end.
+CSS: with pathLength="1" on the SVG path, .route { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 500ms ease-in-out; } .route.show { stroke-dashoffset: 0; }
+
+**Stamp**
+Rule: a final status lands on the document like a stamp, once, at the moment it becomes true.
+Example: the payment goes through and "Paid" lands on the invoice, from 115% to 100% size in 180 ms, slightly turned. The next visit shows it already there, with no animation.
+The word stays real text, so it can be searched, read aloud and translated. Do not shake the page with it.
 
 **Dark-mode wipe**
 Rule: switching theme spreads the new theme out from the toggle like ink, instead of flashing the whole page at once.
@@ -395,6 +417,7 @@ Example: the card is declined, the name and address stay filled in, only the car
 **Errors explain the fix**
 Rule: an error says what to do, not just what went wrong.
 Example: "Password needs at least 8 characters" instead of "Invalid password".
+Never show a raw code as the message. Say what happened, then the next step, and make that step the button. Example: "Error 402: payment_failed" becomes "Your card was declined. Check the details or try another card." with the button "Try another card". If support needs the code, keep it small at the end.
 
 **Address autocomplete**
 Rule: suggest full addresses as the user types.
@@ -409,6 +432,17 @@ Rule: never remove the outline that shows keyboard users where they are; restyle
 Example: tab through a form and each field and button gets a clear 2 px ring with a small gap.
 CSS: :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+**Works without a mouse**
+Rule: everything a mouse can do also works with the keyboard, in the order people read.
+Example: Tab reaches the menu, Enter opens it, the arrow keys move in it, and Escape closes it and returns to the button that opened it. When a window opens, the focus moves inside and stays there until it closes.
+Build hint: use the browser's own button, a, select and dialog (opened with showModal()), because they do most of this by themselves. A div with a click does none of it. Add a "Skip to content" link as the first stop on the page.
+Dragging always has a second way: buttons or a menu that do the same, such as "Move up" and "Move down".
+
+**Say what the picture shows**
+Rule: a picture that tells people something gets a short description, a decorative one gets an empty one, and a button with only an icon gets a name.
+Example: alt="White running shoe with a green heel, side view", not "IMG_2231" or "image of shoe". The background pattern gets alt="", and the magnifier button gets aria-label="Search".
+Describe what matters on this page: on a shop the color and the angle, in an article what the picture proves.
+
 **Words, not only color**
 Rule: status and urgency are written in words, with color as support, because not everyone can tell red from green.
 Example: an unpaid invoice says "Overdue by 3 days" in red, not just a red "Due Aug 9".
@@ -416,6 +450,11 @@ Example: an unpaid invoice says "Overdue by 3 days" in red, not just a red "Due 
 **Separate destructive actions**
 Rule: keep Delete and similar actions away from everyday buttons and style them differently.
 Example: "Delete account" sits at the bottom in red, far from "Save changes". Pair it with Hold to confirm.
+
+**Name the action**
+Rule: a confirmation names what will happen and to what, and each button says its own choice. Never "Are you sure?" with "OK" and "Cancel".
+Example: "Delete 3 invoices?", then "They will be removed from the Q4 report and can't be restored.", with the buttons "Keep invoices" and "Delete 3 invoices".
+Ask only when it cannot be undone (otherwise use Undo window), and let the keyboard start on the safe choice.
 
 **Undo window**
 Rule: when an action can be held back for a few seconds, run it after a short delay and offer "Undo" instead of asking "Are you sure?" first. Keep Hold to confirm for actions that cannot be reversed, and never delay payments this way.
@@ -434,6 +473,7 @@ Build hint: autocomplete="new-password" so the phone or browser offers a strong 
 **Empty states teach**
 Rule: an empty screen explains what goes there and how to start.
 Example: an empty orders page says "No orders yet" with a "Browse products" button.
+Say which kind of empty it is, and never just "No data". Nothing yet: how to start. Nothing matches: name the filter and offer "Clear filters". Could not load: say so and offer "Try again", because people who see an empty list think their things are gone.
 
 **First win fast**
 Rule: get new users to one real result before explaining features. Ask only for what that step needs, offer an example to start from, and let people skip.
@@ -476,6 +516,7 @@ Rule: use one spacing scale (multiples of 4 or 8 px) and the same gap between al
 Example: every gap between dashboard cards is 16 px, instead of 8 px in one place and 20 px in another.
 Grouping: gaps inside a group are smaller than gaps between groups, so related things read as one block. Example: 8 px between a label and its field, 24 px before the next field.
 Three gaps are enough for most screens: 8 px inside a group, 16 px by default, 32 px between sections. Bigger text needs more room around it. To check, lay an 8 px grid over the screenshot.
+Screens with many levels: go one step up the scale for each level out. Example: 8 px between a label and its field, 12 px between fields, 16 px between groups, 24 px inside the card, 32 px around the page. If two levels look the same, make the outer one bigger.
 
 **Space before lines**
 Rule: separate things with space first, then with a slightly different background, and use a line only when neither is enough. Never use two kinds of separator for the same job.
@@ -603,6 +644,7 @@ Calm the colors too: very bright colors glare on dark, so make the accent a litt
 Rule: letter and line spacing change with text size. Big headlines are tighter, body text is looser.
 Example: a 56 px headline with body spacing looks loose and unfinished; tightened, it reads as one shape.
 CSS: h1 { letter-spacing: -0.02em; line-height: 1.1; } p { letter-spacing: 0; line-height: 1.5; } Never change letter spacing in Arabic, because it breaks the joined letters.
+The bigger, the tighter: about -0.01em at 28 to 40 px, -0.025em at 56 px, and up to -0.04em from 80 px. Every font is different, so look at the result: if letters touch, loosen it. Do not put -0.04em on every heading, because at 30 px it is hard to read.
 Small uppercase labels need the opposite: a little more space, about 0.05em, so the capitals do not stick together.
 
 **Sizes from one base**
@@ -657,7 +699,7 @@ Example: a purple dashboard gets even gaps first, then a neutral palette, then o
 - Generic icons where a real logo exists (merchants, payment methods, partners)
 - The same figure shown twice on one screen
 - Many font sizes and weights competing with each other
-- The default font nobody chose (Inter, Roboto or the system font) when no brand font is set
+- The default font nobody chose (Inter, Roboto, the system font, and by now Space Grotesk) when no brand font is set. Pick one with a character that fits the subject, and not the one from the last project
 - Spacing that changes from block to block
 - Gradient text, and extra heavy headings (800 to 900) with no brand reason
 - Abstract 3D blobs, orbs, robots and glowing brains used as the main visual
@@ -669,6 +711,10 @@ Example: a purple dashboard gets even gaps first, then a neutral palette, then o
 - One random word of the headline in italic or in another color
 - A monospace font on text that is not code, numbers or keys
 - A pulsing green dot where nothing is live
+- The new default looks, when neither the brand nor the trade asks for them: a cream page with a serif headline and a clay orange accent, or a near-black page with one acid green or orange accent
+- The same corner radius and the same soft grey shadow on every box, whatever its importance
+- Every section fading and sliding up on scroll, and every card lifting on hover
+- An arrow after every link and button, and facts strung together with middle dots
 - Invented testimonials, customer names, logos or figures. Ask for real ones or leave the section out
 
 **One accent, used with intent**
@@ -695,6 +741,7 @@ Example: the total balance lives on the overview chart, and the separate balance
 Rule: on dashboards the primary action sits top right, and its label says exactly what will happen, naming the specific item where it can.
 Example: "Create report" shows "View July report" on hover, so the user knows which month it opens.
 Everywhere: never "Submit" or "OK". A payment button says "Pay $24", a signup says "Create account".
+One word all the way: an action keeps its name from start to finish. "Publish" becomes "Publishing...", then "Published", never "Submit" and then "Success".
 
 **Actions live with their object**
 Rule: put buttons inside the panel they act on, not in a separate toolbar.
@@ -708,6 +755,12 @@ Default: weights 400 and 500, with 600 only when really needed. Body text stays 
 **Same job, same look**
 Rule: things that do the same job share the same height, corners and style everywhere, and things that work differently look different. Reuse the button that exists before making a new one.
 Example: a toolbar where "12 months", "Compare" and "Export" have three heights and three corner styles gets one shared style, with only the main action filled.
+
+**One look, written down**
+Rule: when the first version is approved, save its decisions in a DESIGN.md file in the project's main folder. Read it before every later change, and update it when a decision changes.
+Example: a page built two months later has the same green button, the same 16 px gaps and the same tone, because they were written down.
+What goes in: the direction in 5 lines, colors and what each one is for, fonts and sizes, spacing, corners, shadows, motion times, button and message wording, and a short list of what to never do. Keep it to about one page.
+A project that already has one: follow it wherever it differs from the defaults here.
 
 **One icon set**
 Rule: every interface icon comes from one line icon set, with the same size and stroke, in the color of the text beside it. Never use emoji as icons.
@@ -821,6 +874,16 @@ CSS: @view-transition { navigation: auto; } on both pages.
 Rule: show results as they arrive instead of waiting for the full set.
 Example: search "cotton tee", the first match appears at once and the rest fill in below it while "4 found" counts up.
 For AI answers, let the text fade in word by word as it arrives, without slowing it down for effect.
+
+**The right loader for the wait**
+Rule: choose the loader by how long the wait really is.
+- Under 1 second: show nothing, because a loader that flashes by is only a distraction
+- 1 to 10 seconds: a skeleton when a whole page or list loads, a spinner or Button to progress when one small part loads
+- Over 10 seconds: Honest progress, or Leave and get notified
+Example: the orders list shows six grey rows, exactly as tall as the real ones, and nothing moves when the orders arrive.
+A skeleton is a promise about the layout. If the real content is not known yet, use a spinner.
+When it takes too long: a timer adds words at about 5 seconds, such as "Still loading, your connection looks slow", and "Try again" at about 15.
+Do not use skeletons to hide a slow page. Studies disagree on whether they feel faster: in one with 136 people the skeleton felt the slowest (Viget, 2017), and a small later one found that a slow wave from left to right felt shorter than a pulse. Make the page faster first.
 
 **Honest progress**
 Rule: long tasks show a real percentage and named steps, never a spinner that loops with no end.
@@ -962,6 +1025,17 @@ Rule: never use the same layout three sections in a row, and let each section an
 Example: hero, full width product screen, short customer quote, three features, prices, questions, final button, instead of six rows of text beside a picture.
 Inside a section too: give the main feature about twice the space of the others, with the product shown in it, instead of three equal boxes.
 
+**Quiet parallax**
+Rule: a background may move a little slower than what is in front of it, to give one scene depth. Once per site, usually in the hero, never behind text people read.
+Example: behind a sneaker the city moves about 40 px while the page scrolls 400 px, so the shoe seems to stand in front of it.
+CSS: @media (prefers-reduced-motion: no-preference) and (min-width: 768px) { @supports (animation-timeline: scroll(root)) { .hero .back { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } } } @keyframes drift { to { transform: translateY(80px); } }
+It is off on phones and with reduced motion, because it makes some people dizzy. Make the background taller than its box, so no edge shows. Write scroll(root), because plain scroll() follows the hero itself when the hero hides its overflow, and then nothing moves.
+
+**Moving pictures can stop**
+Rule: video starts without sound, and anything that moves by itself for more than 5 seconds has a pause button.
+Example: the hero video plays muted with a small "Pause" in its corner, and the row of customer logos stops when someone points at it, tabs into it or taps pause.
+With reduced motion, show the best still frame with a play button instead.
+
 ## Reference sites for inspiration
 Use these when a design looks generic. Take ideas, never copy a design.
 - scrollshaders.com: shader effects that bring a page to life
@@ -974,6 +1048,11 @@ Use these when a design looks generic. Take ideas, never copy a design.
 - realtimecolors.com: try colors and fonts on a real page before building
 - fontshare.com: free, good quality fonts, useful when no brand font is set
 - reactbits.dev: free animated React components; pick one with a purpose, never a whole page of effects
+- mobbin.com: real screens and flows from well-known apps, searchable by step, such as checkout or sign up (partly free)
+- 60fps.design: recorded iPhone app animations, good for studying timing (partly free)
+- inspora.design: hand-picked websites, logos and icons
+- bencho.dev: React components that can be tried and adjusted before use (check its prices)
+- styles.refero.design and github.com/VoltAgent/awesome-design-md: DESIGN.md files written from well-known sites. They are unofficial, so learn how a good one is written and never ship a copy of another brand's look
 
 ## Credits
 Parts of the Unslop pass (the layer order, the 5 line direction, the type weights, the icon rule and some slop signs) are adapted from unslop by Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop, licensed under CC BY 4.0. Changes were made. Keep this credit in every copy.
@@ -982,6 +1061,8 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Skills for Design Engineers by Emil Kowalski, https://github.com/emilkowalski/skills, MIT License, Copyright (c) 2026 Emil Kowalski
 - Taste Skill by Leonxlnx, https://github.com/Leonxlnx/taste-skill, MIT License, Copyright (c) 2026 Leonxlnx
 - Impeccable by Paul Bakaus, https://github.com/pbakaus/impeccable, Apache License 2.0
+- Frontend Design and the Design plugin (critique, accessibility review, UX copy) by Anthropic, https://github.com/anthropics/skills and https://github.com/anthropics/knowledge-work-plugins, Apache License 2.0
+- Rad Spacing by Nolan Perkins, https://github.com/nolanperk/rad-spacing
 
 ## Quick review checklist
 - Did we ask for the user's top three liked sites, and does the result reflect what they like about them?
@@ -999,7 +1080,9 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Do empty, selected, disabled and error states explain themselves?
 - Do nested rounded corners follow the concentric rule?
 - On a 360 px wide phone, does nothing scroll sideways, does no button text wrap, and does the hero stay still when the address bar hides?
-- Can every control be reached with the Tab key and show a clear focus ring, and is every status written in words as well as color?
+- Can the main path be finished with the keyboard only, with a clear focus ring, and does Escape close every window and return to where it was opened?
+- Is every status written in words as well as color, does every useful picture have a description, and does every icon button have a name?
+- Can anything that moves for more than 5 seconds be paused, and does no video start with sound?
 - Does each block use only 1 or 2 alignment lines, and do all greys share one hue?
 - Does a shared link show a title, description and preview image?
 - Does every picture prove the text beside it, in one consistent light, with the subject still in view on a phone?
@@ -1009,8 +1092,11 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Are borders semi-transparent and shadows layered?
 - In dark mode, is the background dark grey with lighter surfaces, unless the brand uses black?
 - Do small icons have a tap area of at least 44 px on touch?
-- Do delayable actions offer Undo instead of an "Are you sure?" pop-up?
+- Do delayable actions offer Undo, and do the remaining confirmations name the action and the item, with no "Are you sure?", "OK" or raw error code?
+- Does an empty screen say if there is nothing yet, nothing that matches, or a loading problem?
+- Does the loader fit the wait, does the skeleton match the real layout, and does a slow connection get words and "Try again"?
 - Did the Unslop pass remove the slop signs (decorative gradients, AI badges, emoji, banner cards, duplicate figures, hype headlines, blobs and robots)?
+- Are the design decisions saved in DESIGN.md, and does this change follow it?
 - Do all icons come from one set with the same size and stroke, and are gaps inside groups smaller than gaps between them?
 - Is spacing one consistent value, with one accent color used only where it matters and the brand's own colors and fonts kept?
 - Are headlines balanced, scroll rows masked at the edges and buttons tactile when pressed?
