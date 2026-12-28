@@ -16,32 +16,34 @@ Smooth Operator gives Claude a set of named rules for motion, loading states, UX
 - **Adds dashboard rules on data screens.** Lead with what changed, put the key chart first, and give every number a direction and a source.
 - **Avoids pages that go out of date.** Every block should fill itself from content you already publish, so nothing needs updating by hand.
 - **Keeps the brand first.** It never replaces a site's own colors or fonts. It removes the generic patterns around them, and picks colors and type only when no brand is set.
+- **Works for everyone.** The page can be used with a keyboard only, pictures have descriptions, contrast is measured and moving things can be paused.
+- **Keeps later pages matching.** It writes the approved look into a DESIGN.md file in your project and follows it on every later change.
 - **Looks before handing over.** Claude opens the page in a real browser, checks it from phone to desktop width and clicks through it.
 - **Ends with a checklist.** Every build or edit finishes with a quick review checklist, so the result is checked before it's handed over.
 - **Names every pattern.** You can ask for one by name, and when Claude briefs another AI tool or a developer, it names the patterns so they actually get built.
 
 ## What's inside
 
-The skill has 186 named patterns. Each one has a one-line rule and a concrete example, and many include a CSS snippet or build hint.
+The skill has 197 named patterns. Each one has a one-line rule and a concrete example, and many include a CSS snippet or build hint.
 
 | Section | Covers | Patterns |
 |---|---|---|
 | Global rules | Timing, easing, reduced motion, frequency of use, the 400 ms response rule | |
 | 1. Feedback and confirmation | Pulse to confirm, Button to progress, Hold to confirm | 3 |
-| 2. Continuity | Expand the same element, Origin-aware menu, Toolbar at the selection, Fly to the cart and more | 11 |
+| 2. Continuity | Expand the same element, Origin-aware menu, Fly to the cart, Turn it over, Product switch and more | 13 |
 | 3. Micro-interactions | Toggle squash, Magnetic button, Flick to dismiss, Rubber band past the edge and more | 8 |
 | 4. Attention and layout laws | Stage the focus, Fitts's law, Hick's law, Doherty threshold, Squint test, Familiar places and more | 8 |
-| 5. Detail transitions | Number odometer, Dark-mode wipe, Smooth accordion, Delete collapse, Selection stack and more | 27 |
+| 5. Detail transitions | Number odometer, Dark-mode wipe, Smooth accordion, Delete collapse, Route draw, Stamp and more | 29 |
 | 6. UX basics: buying and navigation | Sticky action bar, One primary button, Total price upfront, Pricing that fits the product, Strong ending and more | 16 |
-| 7. UX basics: forms and states | Labels above inputs, Errors explain the fix, Accept messy input, Calm password setup, Readable contrast and more | 21 |
+| 7. UX basics: forms and states | Labels above inputs, Errors explain the fix, Name the action, Works without a mouse, Say what the picture shows, Readable contrast and more | 24 |
 | 8. Shape and spacing | Concentric corners, Space before lines, Button proportions, Headings hug their text, Balanced pills and more | 12 |
 | 9. Detail polish | Tabular numbers, Optical centering, Layered shadows, Sizes from one base, Smooth glass and more | 21 |
-| 10. Unslop pass | A list of slop signs to remove, plus One layer at a time, Say what it does, Words that give AI away and more | 15 |
+| 10. Unslop pass | A list of slop signs to remove, plus One layer at a time, Say what it does, Words that give AI away, One look, written down and more | 16 |
 | 11. Dashboard data | Lead with the news, Most important first, Every number has a direction, One thing needs you, Matching category colors and more | 8 |
-| 12. Loading and speed | Prefetch on hover, Optimistic UI, Reserved space, Steady fonts, Auto-retry countdown and more | 13 |
+| 12. Loading and speed | Prefetch on hover, Optimistic UI, Reserved space, The right loader for the wait, Auto-retry countdown and more | 14 |
 | 13. Phones | No stuck hover, Instant tap, No zoom on inputs, Right keyboard, Tables that fit a phone, Rows that snap and more | 10 |
 | 14. Real data | Worst-case test, Ready for right to left, Pages that run themselves, Look before handing over and more | 6 |
-| 15. Photos and page rhythm | Pictures prove the words, Crop for the subject, One light, Product over type, The product's own world, Change of pace and more | 7 |
+| 15. Photos and page rhythm | Pictures prove the words, Crop for the subject, One light, The product's own world, Quiet parallax, Moving pictures can stop and more | 9 |
 
 It also includes a short list of reference sites for inspiration and a quick review checklist.
 
@@ -109,6 +111,8 @@ Other rules are based on ideas from these skills, rewritten in our own words:
 - [Skills for Design Engineers](https://github.com/emilkowalski/skills) by Emil Kowalski, MIT License
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill) by Leonxlnx, MIT License
 - [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus, Apache License 2.0
+- [Frontend Design](https://github.com/anthropics/skills) and the [Design plugin](https://github.com/anthropics/knowledge-work-plugins) by Anthropic, Apache License 2.0
+- [Rad Spacing](https://github.com/nolanperk/rad-spacing) by Nolan Perkins
 
 ## License
 
