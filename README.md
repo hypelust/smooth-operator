@@ -13,7 +13,7 @@ Smooth Operator gives Claude a set of named rules for motion, loading states, UX
 - **Asks for direction first.** It asks for the top three websites you like and what you like about them, then writes a 5 line direction before designing.
 - **Picks motion per screen.** It chooses the patterns that fit each screen, with strict timing and easing rules and at most 1 or 2 signature animations, so nothing moves just for decoration.
 - **Applies the always-on basics.** UX basics, spacing, detail polish, loading and speed, phone fixes, real data checks and the Unslop pass go into every site.
-- **Makes slow apps fast.** It measures first and fixes the slowest step: database searches, files sent too big, and work that can wait until after the reply.
+- **Makes slow apps fast.** It measures first and fixes the slowest step: database searches, requests that wait for each other, files sent too big, code the page does not need, and work that can wait until after the reply.
 - **Adds dashboard rules on data screens.** Lead with what changed, put the key chart first, and give every number a direction and a source.
 - **Avoids pages that go out of date.** Every block should fill itself from content you already publish, so nothing needs updating by hand.
 - **Keeps the brand first.** It never replaces a site's own colors or fonts. It removes the generic patterns around them, and picks colors and type only when no brand is set.
@@ -25,26 +25,26 @@ Smooth Operator gives Claude a set of named rules for motion, loading states, UX
 
 ## What's inside
 
-The skill has 211 named patterns. Each one has a one-line rule and a concrete example, and many include a CSS snippet or build hint.
+The skill has 231 named patterns. Each one has a one-line rule and a concrete example, and many include a CSS snippet or build hint.
 
 | Section | Covers | Patterns |
 |---|---|---|
 | Global rules | Timing, easing, reduced motion, frequency of use, the 400 ms response rule | |
 | 1. Feedback and confirmation | Pulse to confirm, Button to progress, Hold to confirm | 3 |
 | 2. Continuity | Expand the same element, Origin-aware menu, The bar becomes the menu, Fly to the cart, Product switch and more | 14 |
-| 3. Micro-interactions | Toggle squash, Magnetic button, Flick to dismiss, Rubber band past the edge and more | 8 |
+| 3. Micro-interactions | Toggle squash, Magnetic button, Flick to dismiss, Rubber band past the edge, Cursor with a word and more | 10 |
 | 4. Attention and layout laws | Stage the focus, Fitts's law, Hick's law, Doherty threshold, Squint test, Familiar places and more | 8 |
 | 5. Detail transitions | Number odometer, Dark-mode wipe, Smooth accordion, Delete collapse, Route draw, The others step back and more | 30 |
-| 6. UX basics: buying and navigation | Sticky action bar, One primary button, Total price upfront, Pricing that fits the product, Strong ending and more | 16 |
-| 7. UX basics: forms and states | Labels above inputs, Errors explain the fix, Say done only when it is done, Works without a mouse, Readable contrast and more | 25 |
+| 6. UX basics: buying and navigation | Sticky action bar, One primary button, Total price upfront, The cart stays open, Pricing that fits the product, Strong ending and more | 17 |
+| 7. UX basics: forms and states | Labels above inputs, Errors explain the fix, Say done only when it is done, Pick many, act once, Works without a mouse, Readable contrast and more | 27 |
 | 8. Shape and spacing | Concentric corners, Space before lines, Button proportions, Headings hug their text, Room to breathe, Room for big screens and more | 14 |
 | 9. Detail polish | Tabular numbers, Optical centering, Layered shadows, Sizes from one base, Smooth glass and more | 21 |
 | 10. Unslop pass | A list of slop signs to remove, plus One layer at a time, Three shares of color, Say what it does, Words that give AI away, One look, written down and more | 17 |
 | 11. Dashboard data | Lead with the news, Most important first, Every number has a direction, One thing needs you, Matching category colors and more | 8 |
-| 12. Loading and speed | Fix the slowest step first, Find it fast, Send less, build once, Optimistic UI, No scrollbar jump, The right loader for the wait and more | 22 |
-| 13. Phones | No stuck hover, Instant tap, No zoom on inputs, Right keyboard, Tables that fit a phone, Rows that snap and more | 10 |
+| 12. Loading and speed | Fix the slowest step first, Find it fast, Ask together, Do not wait forever, Only what this page needs, Optimistic UI, The right loader for the wait and more | 28 |
+| 13. Phones | No stuck hover, Instant tap, No zoom on inputs, Right keyboard, Tables that fit a phone, Rows that snap, Big numbers on one line and more | 11 |
 | 14. Real data | Worst-case test, Ready for right to left, Pages that run themselves, Look before handing over and more | 6 |
-| 15. Photos and page rhythm | Pictures prove the words, Crop for the subject, One light, The product's own world, Quiet parallax, Moving pictures can stop and more | 9 |
+| 15. Photos and page rhythm | Pictures prove the words, Crop for the subject, One light, Quiet parallax, big scroll effects such as Text as a window and Cards that stack, footers and more | 17 |
 
 It also includes a short list of reference sites for inspiration and a quick review checklist.
 
@@ -115,6 +115,7 @@ Other rules are based on ideas from these skills, rewritten in our own words:
 - [Frontend Design](https://github.com/anthropics/skills) and the [Design plugin](https://github.com/anthropics/knowledge-work-plugins) by Anthropic, Apache License 2.0
 - [Rad Spacing](https://github.com/nolanperk/rad-spacing) by Nolan Perkins
 - [Hallmark](https://github.com/Nutlope/hallmark) by the Hallmark contributors, MIT License
+- [UX Engine](https://designmotionhq.com/patterns) by designmotionhq, only its public list of patterns
 
 ## License
 
