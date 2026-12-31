@@ -51,6 +51,8 @@ Example: tap "Save", the button pulses once and shows a check mark for 1 second,
 **Button to progress**
 Rule: when an action takes time, the button itself becomes the progress indicator.
 Example: tap "Download", the button stretches into a progress bar, fills, then turns back into a button with a check.
+The button keeps its size: the label and the spinner share one place and only one of them shows, so nothing beside it moves. Use aria-disabled="true" and ignore more taps instead of disabled, because a disabled button loses the keyboard's place.
+CSS: .btn { display: inline-grid; } .btn > * { grid-area: 1 / 1; place-self: center; } .btn .wait { opacity: 0; } .btn[aria-disabled="true"] .label { opacity: 0; } .btn[aria-disabled="true"] .wait { opacity: 1; }
 
 **Hold to confirm**
 Rule: dangerous actions need a press and hold, not a single tap.
@@ -157,6 +159,16 @@ Build hint: phones already do this for normal page scrolling, so leave that nati
 **Liquid fill**
 Rule: celebratory actions can feel rewarding, used sparingly.
 Example: tap the heart, it fills like a glass of liquid, sloshes once, then settles.
+
+**Cursor with a word**
+Rule: over a picture or a row that can be dragged, a small label follows the mouse and says what a click does. Only with a real mouse, and only where the picture does not say it already.
+Example: over a photo in a gallery the label reads "View", over a sideways row it reads "Drag".
+The normal cursor stays, the label never catches the click (pointer-events: none), and the link still has its own readable name.
+
+**Picture trail**
+Rule: in a calm, empty area pictures appear along the path of the mouse and fade away. Only for people who sell with pictures, such as photographers, studios and fashion, and once per site.
+Example: on a photographer's first screen a new photo appears every 80 px the mouse travels, at most 6 at once, and each one fades within half a second.
+It never covers the headline or a button. On phones the same photos show as a normal row.
 
 ## 4. Attention and layout laws
 
@@ -348,6 +360,11 @@ Example: "Continue" sits bottom right on every step, so the user never hunts for
 Rule: show the full price, including fees and delivery, before checkout.
 Example: the product page shows "$49 total, delivery included", so there is no surprise on the last step.
 
+**The cart stays open**
+Rule: after "Add to cart" a small cart opens at the side and stays until the shopper closes it. It shows the picture, name, size, amount and price, with two buttons: "Checkout" and "Keep shopping".
+Example: someone adds a red speaker, reads "Added: Speaker, red, $249", taps "Keep shopping" and is still on the same page.
+Never let it vanish by itself: in a test by the Nielsen Norman Group a shopper wanted to check the size and the window was already gone. Where people usually buy one or two things, a confirmation page with the same buttons works too. In a product list, where people add many things fast, use Fly to the cart.
+
 **Live preview**
 Rule: show the result while the user picks options.
 Example: choose a color or size, the product image updates right away.
@@ -479,6 +496,16 @@ Ask only when it cannot be undone (otherwise use Undo window), and let the keybo
 Rule: when an action can be held back for a few seconds, run it after a short delay and offer "Undo" instead of asking "Are you sure?" first. Keep Hold to confirm for actions that cannot be reversed, and never delay payments this way.
 Example: tap "Send", a toast shows "Sending..." with an "Undo" button and a 5 second bar; the message only goes out when the bar runs out.
 
+**Saved, and it says so**
+Rule: when a page saves by itself, a quiet line near the title always tells the truth: "Saving...", "Saved 14:32" or "Not saved, trying again".
+Example: the internet drops while someone writes. The line changes to "Offline, kept on this device" and returns to "Saved" when the connection is back.
+Say "kept on this device" only when it really is, and do not add a Save button that does something different.
+
+**Pick many, act once**
+Rule: in long lists people can select several rows and act on all of them together. A bar shows how many are selected and only the actions that work for all of them.
+Example: tick the first invoice, hold Shift and tick the tenth. The bar says "10 selected" with "Send reminder", "Export" and "Clear".
+"Select all" says what it means: the 50 on this page, or all 1,284. If some fail, name them, say why and keep them selected.
+
 **Show password**
 Rule: password fields have a show or hide toggle, so users can catch typos without retyping.
 Example: tap the eye icon and the dots turn into readable text; tap again to hide it.
@@ -568,6 +595,7 @@ Rule: in a fully rounded button or tag, the icon sits as far from the end as it 
 Example: in a 40 px high "Approve" pill the icon has 8 px on three sides, and the text ends about 20 px from the edge instead of 16.
 CSS: .pill { --py: .5em; --px: 1em; --r: calc(var(--py) + .5lh); display: inline-flex; align-items: center; gap: .6em; padding: var(--py) var(--px); border-radius: var(--r); } .pill .icon { width: 1lh; height: 1lh; --edge: calc(var(--py) - var(--px)); } .pill .label { --edge: calc(var(--r) * .215); } .pill > :first-child { margin-inline-start: var(--edge); } .pill > :last-child { margin-inline-end: var(--edge); }
 It works with the icon on either side, with text only and with an icon only. Use the real radius in the math, not 999px.
+Outside this math, round ends come from a radius in pixels, such as border-radius: 999px. Never write 50% on a wide button: percent follows the width too, so the pill turns into an egg. Use 50% only for circles.
 
 **Squircle corners**
 Rule: on large rounded shapes (app icons, feature cards, big buttons), let the curve ease into the straight edge instead of starting abruptly. Treat it as an enhancement: browsers without support show normal rounded corners.
@@ -758,6 +786,7 @@ Example: a purple dashboard gets even gaps first, then a neutral palette, then o
 **One accent, used with intent**
 Rule: use a neutral base and one accent color (the brand color when there is one), and spend it only on the 1 or 2 elements that matter most.
 Example: a finance dashboard stays white and grey, and only the Overview and Credit Cards panels get the strong blue.
+On a landing page the simplest version is that color means "you can click this": headings, icons, boxes and lines stay black, white or grey, and only buttons and links get the accent. Count the things in the accent color on one screen. With 16 of them nobody knows where to look, with 1 or 2 everybody does.
 Exception: chart data is not interface decoration. Each data series gets its own distinct color, used the same way everywhere it appears (see Matching category colors in section 11), while buttons and highlights keep the one accent.
 Shades of the accent: hover, pressed and pale background versions keep the same hue and change only in lightness and strength, so blue never drifts into purple. Build hint: oklch(L C H) with a fixed H.
 No brand colors yet: take two calm colors and one bright one that fit the trade, and keep the bright one for the buttons. Examples: navy, white and safety orange for a builder; sage, cream and terracotta for a gardener; charcoal, white and aqua for a plumber. White text is often hard to read on a bright color, so measure it and use dark text when needed.
@@ -813,6 +842,7 @@ Example: all sidebar icons are 16 px with a 1.5 px stroke, instead of a house em
 Rule: a headline says what the product does and for whom, in plain words. No exclamation marks or hype words.
 Example: "Invoices for freelancers, paid in two days" instead of "Comprehensive workflow management solution for modern teams". Use a figure like this only when it is true.
 Swap test: if the headline would fit a competitor's site, it is too general. Add the fact only this product can claim.
+A clever slogan may stay, but second. The first line says what it is, for whom and why it is better: "Folding bike that fits under a desk", and below it "Small is the new fast."
 
 **Words that give AI away**
 Rule: replace stock words with the fact they hide. Watch for elevate, unlock, empower, seamless, effortless, supercharge, cutting-edge, game-changing, robust and world-class, and for lines like "In today's fast-paced world" or "It's not just X, it's Y".
@@ -889,6 +919,7 @@ Rule: images start as a tiny blurred version of themselves and sharpen when the 
 Example: product photos first show a soft color blur of each shirt, then fade into the sharp photo.
 Build hint: a tiny (about 20 px) version as the background with filter: blur(), removed with a short transition when the image's load event fires.
 Pictures further down the page load only when the visitor gets near: <img loading="lazy" width="800" height="600">. Never do this to the main picture of the first screen, which gets fetchpriority="high" instead, or the page feels slower.
+Send pictures as AVIF or WebP in a few sizes (srcset), so a phone never downloads the computer version.
 
 **Reserved space**
 Rule: every image, embed and late-loading block has its size held before it loads, so nothing on the page jumps.
@@ -911,6 +942,7 @@ Test like a real day: a slow phone connection, thousands of records and several 
 Rule: what people search, filter and sort by has an index in the database, a request asks only for the fields it shows, and long lists arrive in pages.
 Example: the orders screen loads the newest 50 of 200,000 orders with six fields each, instead of every order with everything in it.
 Check: ask the database how it runs the slow request (EXPLAIN). If it reads the whole table to find a few rows, an index is missing. Do not add one to every column, because each index makes saving a little slower.
+The app keeps a few database connections open and shares them (a pool). Opening a new one for every visit is slow, and a busy day uses them all up.
 
 **Answer first, work after**
 Rule: what the user does not need to see right now happens after the reply, in a queue: emails, picture sizes, reports, messages to other systems.
@@ -934,6 +966,37 @@ Rule: things that belong together are saved together and loaded together, not on
 Example: an order with 40 items is one save, not 40, and a list of 50 orders loads all customer names in one request instead of 50 more.
 All or nothing: if one part fails, nothing is half saved. In reviews, look for a database call inside a loop.
 
+**Ask together**
+Rule: requests that do not need each other go out at the same time, and the same thing is asked only once.
+Example: profile 200 ms, orders 300 ms and messages 250 ms take 750 ms one after the other, and about 300 ms together.
+In reviews, open the Network tab and look for a staircase, and for one address called twice by two parts of the page.
+
+**Do not wait forever**
+Rule: every outside service (maps, delivery prices, AI, payments) gets a time limit and a plan for when it is silent. The rest of the page never waits for it.
+Example: the delivery company does not answer within 3 seconds, so the page says "The delivery price shows in the next step" and the shopper goes on.
+Payments are different: when no answer comes, check what happened before trying again, so nobody pays twice.
+
+**Only what this page needs**
+Rule: a page loads the code for what is on it. Heavy parts, such as a map, an editor or a chat, load when someone opens them, and packages nobody uses are removed.
+Example: the login page does not download the charts of the dashboard.
+Things from other companies (chat bubbles, trackers, video players) start after the page can be read and used. List them now and then, and remove the ones nobody looks at.
+
+**Wait for a pause in typing**
+Rule: a live search asks the server about 300 ms after the last letter, not at every letter, and the newest question cancels the older ones.
+Example: typing "shoes" sends one request instead of five, and a late answer for "sho" can never replace the answer for "shoes".
+A list that is already on the page filters at once, with no wait.
+
+**Draw only what shows**
+Rule: in very long lists the browser draws only the rows near the screen.
+Example: in our test, 5,000 rows on a slowed-down phone setting were ready in 245 ms instead of 646 ms with one line of CSS.
+CSS: .row { content-visibility: auto; contain-intrinsic-size: auto 56px; } with the real height of a row.
+For more than a few thousand rows, load them in pages or use a list part that keeps only the visible rows.
+
+**Measure real visitors**
+Rule: the speed that counts is what visitors really get, on their own phones and connections. A lab score, such as Lighthouse, helps to find the cause, but it is not the result.
+Example: the score says 98, yet one visit in four waits 5 seconds for the main picture, because those people use old phones.
+Good for at least 75% of visits: main content within 2.5 seconds, reaction to a tap within 200 ms, layout shift under 0.1. PageSpeed Insights shows these for free once a site has enough visitors.
+
 **Text first, reveal second**
 Rule: the page can be read before any animation runs, and also when the script fails. Never ship text that starts hidden and waits for a script to show it.
 Example: the script is blocked on an office network and the visitor still sees every section. When it runs, only the parts further down fade in.
@@ -954,6 +1017,8 @@ It matters on most Windows computers and on a Mac with a mouse. Phones and track
 **Steady controls**
 Rule: nothing the user is about to tap moves because something else changed. Reserve the space for messages, banners and longer labels.
 Example: "Save" turns into "Saving..." without changing width, and an error under a field does not push "Pay" away from the finger.
+Fix the cause, not the look: a fade over a jump is still a jump. A menu item that turns bold when pointed at moves its neighbors too.
+Check: load the page on a slow connection with the cache off, at phone and computer width, and keep watching for three seconds after it looks ready.
 
 **No white flash**
 Rule: moving between pages crossfades instead of flashing a blank white screen.
@@ -1020,6 +1085,7 @@ Build hint: type="email", type="tel", inputmode="numeric" or "decimal", autocomp
 Rule: backgrounds reach the screen edges, while buttons and text stay clear of the notch and the home bar.
 Example: a sticky buy bar fills the bottom edge, and its button sits above the home bar.
 Build hint: viewport-fit=cover in the viewport tag, then padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+A bar fixed at the bottom never covers the end of the page: give the content the height of the bar as extra space below, and set scroll-padding-bottom to the same height, so the field in use is never behind it.
 
 **Contained scroll**
 Rule: scrolling inside a sheet, menu or chat never moves the page behind it.
@@ -1045,6 +1111,12 @@ CSS: .row { display: flex; gap: 12px; overflow-x: auto; padding-inline: 16px; sc
 Stop at the start edge by default, as Apple does on its Mac page. Stop in the center only when one card at a time is the star, with space at both ends so the first and last card get there too: .row.star { padding-inline: 7.5%; scroll-padding-inline: 0; } .row.star > * { flex-basis: 100%; scroll-snap-align: center; }
 Every card must fit on the screen. If one can be wider, use x proximity instead of x mandatory, or part of it cannot be reached.
 
+**Big numbers on one line**
+Rule: a price or a total never breaks over two lines and is never cut. Its size follows the width of its card.
+Example: "$1,284,930.00" shows at about 17 px in a half-width card on a phone and at 32 px on a computer.
+CSS: .card { container-type: inline-size; } .amount { font-size: clamp(16px, 13cqi, 32px); white-space: nowrap; }
+Set the middle number with the longest real amount. On phones narrower than about 360 px, put one card on each row.
+
 **Matching browser bar**
 Rule: the browser bar takes the color of the top of the page, in light and dark mode.
 Example: a dark header meets a dark bar instead of a white strip.
@@ -1058,6 +1130,7 @@ A design that only works with perfect sample data is not finished.
 Rule: before handing over, try the screen with realistic awkward data: a very long name, a one-letter name, a long email, a missing photo, 0 items, exactly 1 item, 1,000 items, a huge price, and 200% text zoom.
 Example: a customer with a long double surname and a long company email must not push the "..." menu off the row.
 CSS: min-width: 0 on the text column, flex-shrink: 0 on avatars, icons and buttons.
+Use awkward data that could be real, never "aaaa" or lorem ipsum, and look up the longest value the form or the database accepts. If there is no limit, that is a finding too. While building, a small switch (Normal, Worst, Empty, One, 1,000) shows every case quickly. It never goes live.
 
 **Cut text with care**
 Rule: wrap what people need in full, shorten what is extra, and never cut prices, dates or amounts. When items differ at the end, cut the middle. Shortened text can always be read in full somewhere.
@@ -1081,6 +1154,7 @@ Check: imagine nobody touches the site for three months. If any line would then 
 **Look before handing over**
 Rule: never hand over a page that was only written. Open it in a real browser, look at it, and use it.
 Example: take screenshots at 360, 390, 430, 600, 768, 1024, 1280, 1440 and 1920 px, click through the main path once, submit the form with a mistake in it, and check that the browser console shows no errors. If a check could not be done, say which one.
+Then try to break it: paste a very long text, press Escape or Back halfway, do the same thing twice, reload in the middle. Tell the user what was tried and what it showed.
 
 ## 15. Photos and page rhythm (landing pages, shops, company sites)
 
@@ -1129,6 +1203,57 @@ Rule: video starts without sound, and anything that moves by itself for more tha
 Example: the hero video plays muted with a small "Pause" in its corner, and the row of customer logos stops when someone points at it, tabs into it or taps pause.
 With reduced motion, show the best still frame with a play button instead.
 
+The next six are big effects. Pick one for the whole page, never two, and only when it shows the product. The page must also work without it.
+
+**Text as a window**
+Rule: a photo or a film shows through the letters of one short, heavy word.
+Example: a surf school writes "SURF" across the screen and the waves move inside the letters.
+CSS: .word { color: #0b3d5c; } @supports (background-clip: text) or (-webkit-background-clip: text) { .word { background: url(waves.jpg) center / cover; -webkit-background-clip: text; background-clip: text; color: transparent; } }
+One word of about 4 to 8 letters, never a sentence. Choose a picture that is darker than the page everywhere, or parts of the letters disappear. The word stays real text.
+
+**Sideways story**
+Rule: while the visitor scrolls down, a row of pictures moves sideways, and then the page goes on. For one collection of 4 to 8 items.
+Example: a furniture shop shows six chairs this way. On a phone the same row is simply swiped.
+CSS: start with a normal swipe row (Rows that snap), then @media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .side { height: 300vh; view-timeline: --side block; } .side .pin { position: sticky; top: 0; height: 100svh; overflow: clip; } .side .row { width: max-content; overflow: visible; animation: side linear both; animation-timeline: --side; animation-range: contain 0% contain 100%; } } } @keyframes side { to { transform: translateX(calc(-100% + 100vw)); } }
+Keyboard: without help, Tab reaches items that are off the screen. A small script scrolls the page to the item in focus: row.addEventListener("focusin", e => scrollTo(0, side.offsetTop + Math.min(1, e.target.offsetLeft / (row.scrollWidth - innerWidth)) * (side.offsetHeight - innerHeight))).
+
+**Cards that stack**
+Rule: big cards stop near the top one after the other, and the next one slides over the last, so a short story builds up. Good for 3 to 5 steps or services.
+Example: a florist shows "Bouquets", "Weddings" and "Plants", and the edge of each earlier card stays visible.
+CSS: @media (min-height: 700px) { .stack > * { position: sticky; top: calc(80px + var(--i) * 16px); } } with --i: 0, 1 and 2 on the cards.
+Each card has a solid background and fits in the window, or its end can never be read. In low windows they are a normal list.
+
+**Endless strip**
+Rule: one line of short words or logos moves slowly and never ends. It sets a mood and never carries something people must read.
+Example: "Oak, Walnut, Ash, Birch" passes under the hero of a furniture maker, about 20 seconds a round.
+CSS: .strip { display: flex; overflow: hidden; } .strip > ul { flex: none; display: flex; gap: 48px; min-width: 100%; justify-content: space-around; margin: 0; padding: 0; padding-inline-end: 48px; list-style: none; animation: strip 20s linear infinite; } @keyframes strip { to { transform: translateX(-100%); } } .strip:is(:hover, :focus-within) > ul { animation-play-state: paused; }
+The list is there twice, the second time with aria-hidden="true". It has a pause button (Moving pictures can stop), stands still with reduced motion, and moves the other way on right to left pages.
+
+**Scroll plays the film**
+Rule: scrolling turns or opens the product step by step, forward and back. Only when the movement explains the product.
+Example: a shoe turns around once while the page scrolls, and stops where the sole can be seen.
+Build hint: about 60 to 120 small pictures drawn one after the other, or a short video in which every frame is a keyframe, because a normal video jerks when it is moved by hand. Load it after the rest of the page. Phones and reduced motion get one good still picture, and the facts are written next to it.
+
+**Color changes with the section**
+Rule: the page background moves to a new calm color when a new part begins, so each part has its own mood.
+Example: a yoga studio goes from white to a pale sand in about 400 ms when "The studio" reaches the middle of the screen.
+Use two or three brand colors, all light or all dark, so the text stays readable at every moment in between. Measure the contrast on each one.
+
+**A footer that does its job**
+Rule: people go to the footer to find something: contact, opening hours, delivery and returns, prices, legal pages, language, social links. Those come first, in 2 to 4 short groups with plain names.
+Example: a shop has "Help", "Shop" and "Company", a real email address, and the main button once more above them.
+Every link leads somewhere, the year updates itself, and on a phone it is not a wall of 40 links.
+
+**One idea for the last screen**
+Rule: after the useful links, the footer may have one idea that belongs to this brand. Pick one:
+- The scene goes on: a drawing or photo that ends the page like the last frame of a film
+- The big name: the logo across the full width, uncovered as the page slides up
+- The real product: a small working piece of it to try
+- Light at the mouse: the dark footer is lit where the mouse points, and everything is readable without it
+Example: a travel site ends on its own landscape at dusk, with the links on the quiet sky.
+CSS for the slide: main { position: relative; z-index: 1; background: var(--page); } footer { position: sticky; bottom: 0; z-index: 0; }
+It works only when the footer is lower than the window, so check it on a small laptop and on a phone.
+
 ## Reference sites for inspiration
 Use these when a design looks generic. Take ideas, never copy a design.
 - scrollshaders.com: shader effects that bring a page to life
@@ -1146,6 +1271,7 @@ Use these when a design looks generic. Take ideas, never copy a design.
 - inspora.design: hand-picked websites, logos and icons
 - bencho.dev: React components that can be tried and adjusted before use (check its prices)
 - 21st.dev: a very large library of React components and screenshots of real sites (free to start). Take one part with a purpose and give it the site's own colors, sizes and corners
+- Free React parts for one job each: mapcn.dev (maps), github.com/bklit/bklit-ui (charts), ui.trophy.so (streaks and points), ui.elevenlabs.io (voice), assistant-ui.com (AI chat), kibo-ui.com (plans and timelines), fancycomponents.dev (playful text) and coss.com/ui (forms, check its license). Take one part, then give it the site's own look
 - styles.refero.design and github.com/VoltAgent/awesome-design-md: DESIGN.md files written from well-known sites. They are unofficial, so learn how a good one is written and never ship a copy of another brand's look
 
 ## Credits
@@ -1158,6 +1284,7 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Frontend Design and the Design plugin (critique, accessibility review, UX copy) by Anthropic, https://github.com/anthropics/skills and https://github.com/anthropics/knowledge-work-plugins, Apache License 2.0
 - Rad Spacing by Nolan Perkins, https://github.com/nolanperk/rad-spacing
 - Hallmark by the Hallmark contributors, https://github.com/Nutlope/hallmark, MIT License, Copyright (c) 2026 Hallmark contributors
+- UX Engine by designmotionhq, only its public list of patterns, https://designmotionhq.com/patterns
 
 ## Quick review checklist
 - Did we ask for the user's top three liked sites, and does the result reflect what they like about them?
@@ -1171,6 +1298,11 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Are there no more than 1 or 2 signature animations on the screen?
 - Is there one primary button, and does it stay in the same spot through the flow?
 - Is the total price visible before checkout, and does the buy button stay in view?
+- After "Add to cart", does the small cart stay until it is closed, with "Checkout" and "Keep shopping"?
+- Does a loading button keep its size and the keyboard's place?
+- Is the first line clear about what it is, with any slogan below it?
+- Is there at most one big scroll effect, and does the page work without it, with the keyboard and on a phone?
+- Does the footer hold what people look for there, and is the end of the page never hidden behind a fixed bar?
 - Do forms have labels above inputs, inline validation and errors that explain the fix?
 - Do empty, selected, disabled and error states explain themselves?
 - Do nested rounded corners follow the concentric rule?
@@ -1207,6 +1339,7 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - With JavaScript off, can the whole page still be read?
 - Was the slowest step measured and fixed, do text files travel compressed, and is nothing personal kept in a shared cache?
 - Do long lists load in pages, does every search and sort have its index, and does slow work run after the reply?
+- Do requests go out together, does every outside service have a time limit, and does live search wait for a pause in typing?
 - With the scrollbar always visible, does nothing jump when a window opens or the page grows?
 - Do counters have room for one more digit, and is only the change colored, not the whole row?
 - On landing pages, is the space above a section clearly bigger than the space under its heading?
