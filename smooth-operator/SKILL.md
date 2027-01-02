@@ -213,6 +213,11 @@ Example: tap "Pay", the button changes state instantly even if the payment takes
 Rule: blur your eyes or the screenshot; the most important thing, the second one and the main groups must still be clear, in that order.
 Example: on a blurred pricing page the recommended plan and its button still stand out; if every card looks equal, the hierarchy needs work.
 
+**Grey first, color last**
+Rule: build the screen in greys until the order is clear, then add the one accent. Color should underline an order that already works, not create it.
+Example: in greys the price and the "Book" button already lead the card, because of their size, weight and the space around them. The brand green then goes on the button only.
+Check: put html { filter: grayscale(1); } on a finished page for a moment. If you no longer know where to look first, fix the sizes and spaces, not the colors.
+
 ## 5. Detail transitions (name them, or AI tools skip them)
 
 These small transitions separate a crafted interface from a generated one. AI builders rarely add them unless they are named, so name the ones you want in the prompt or brief. Pick a few per screen; the 1 or 2 signature animation limit still applies.
@@ -276,7 +281,8 @@ Example: click "Sort", the button grows into the dropdown list, and shrinks back
 
 **Toast open, close and stack**
 Rule: notifications enter from the edge they sit on and leave the same way. When several arrive, they compress into a neat pile and expand when hovered or tapped.
-Example: "Saved" slides up from the bottom with a slight scale, stays 3 seconds, then slides back down; three alerts in a row stack into one pile showing the newest, and fan out on hover.
+Example: "Saved" slides up from the bottom with a slight scale, stays 4 seconds, then slides back down; three alerts in a row stack into one pile showing the newest, and fan out on hover.
+Let people finish reading: at least 4 seconds, or 2 seconds plus 0.4 seconds per word when that is longer, so 20 words stay 10 seconds. The time stops while the mouse or the keyboard is on it. A message that needs an answer never leaves by itself.
 
 **Particle like**
 Rule: a like can release a few small particles around the icon. Use this or Liquid fill, not both.
@@ -366,6 +372,21 @@ Example: "Continue" sits bottom right on every step, so the user never hunts for
 Rule: show the full price, including fees and delivery, before checkout.
 Example: the product page shows "$49 total, delivery included", so there is no surprise on the last step.
 
+**Buy without an account**
+Rule: people can pay without signing up, and the guest button is as easy to see as "Sign in". Offer the account after the order, when only a password is missing.
+Example: "Continue as guest" is the first choice at checkout. The thank you page says "Save your details for next time? Just choose a password."
+In Baymard's research, 19% of shoppers left a checkout because they had to create an account. Where an account is really needed, such as software with a license, ask for the email once and create the account from it after payment.
+
+**The discount applies itself**
+Rule: a code that came with a link, an email or an ad is already in the cart, with the amount saved. Everyone else sees a small "Have a code?" link, not an empty box, because an empty box sends people away to search for a code.
+Example: someone taps a winter offer, and the cart says "WINTER10 applied, you save $12".
+When a code does not work, say why: "This code is for first orders" or "Ended on 31 December".
+
+**Proof where the doubt is**
+Rule: put the proof next to the decision it helps with, not in a separate block far below. On a phone, one piece of proof is visible on the first screen.
+Example: "Arrived in 2 days, well packed. Maya, Beirut" sits beside the delivery time, and "30 days to send it back" sits under the pay button.
+Only real reviews, numbers and promises, with the name or the source.
+
 **The cart stays open**
 Rule: after "Add to cart" a small cart opens at the side and stays until the shopper closes it. It shows the picture, name, size, amount and price, with two buttons: "Checkout" and "Keep shopping".
 Example: someone adds a red speaker, reads "Added: Speaker, red, $249", taps "Keep shopping" and is still on the same page.
@@ -421,6 +442,16 @@ Example: a menu shows "Duplicate" with its shortcut beside it, a chat offers the
 **Only the differences**
 Rule: a comparison helps people choose, so make the rows that differ stand out and let people hide the rows that are the same.
 Example: two plans with the same shipping and support show those rows in quiet text, while price and limits are strong; a "Differences only" switch hides the rest.
+
+**Ask at a good moment**
+Rule: a window nobody asked for waits until the visitor has read or done something, offers one clear thing, and closes with one tap. Once closed, it stays away.
+Example: a news site shows a small card in the corner after half of the article: "One email on Friday with next week's releases." It does not cover the page on arrival.
+One at a time, never during checkout, and never for people who already signed up. Remember the closing for about a month. On phones use a small banner: Google also advises against windows that cover the whole page when someone arrives.
+
+**Locked, with a reason**
+Rule: a feature from a higher plan stays visible and says what it does, which plan has it and what it costs, with a way to get it and a way back.
+Example: "Export to PDF is part of Pro, $12 a month", with "Get Pro" and "Not now", and a small picture of the finished PDF.
+Show it when someone reaches for the feature or has had a first success, not in the first minute. Nothing they already made gets locked.
 
 **Strong ending**
 Rule: people remember the best moment and the last one, so the final screen gets as much care as the first.
@@ -499,10 +530,26 @@ Rule: a picture that tells people something gets a short description, a decorati
 Example: alt="White running shoe with a green heel, side view", not "IMG_2231" or "image of shoe". The background pattern gets alt="", and the magnifier button gets aria-label="Search".
 Describe what matters on this page: on a shop the color and the angle, in an article what the picture proves.
 
+**Say it to screen readers too**
+Rule: when something changes without a new page, people who cannot see the screen hear it as well.
+Example: the filter changes and the screen reader says "12 results". The cart opens and it says "Added: Speaker, red".
+Build hint: one empty line, <p role="status" class="sr-only"></p>, is in the page from the start, and only its text changes. Use role="alert" only for errors, because it interrupts.
+CSS: .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 **Words, not only color**
 Rule: status and urgency are written in words, with color as support, because not everyone can tell red from green.
 Example: an unpaid invoice says "Overdue by 3 days" in red, not just a red "Due Aug 9".
 The green and the red may be tuned to the site's own palette, as long as they still read as green and red.
+
+**Permission when it is needed**
+Rule: ask for location, camera or notifications only after a tap on something that needs it, with one line that says why. After a "no", most browsers do not ask again, so the first time counts.
+Example: a tap on "Tell me when it is back" shows "We send one message when size 42 is back", and only then the browser asks.
+The page also works without it: whoever says no to location can type the city.
+
+**No access, no dead end**
+Rule: a page that someone may not open says why, and what to do next.
+Example: "This report is for managers. You are signed in as sales@shop.com", with "Ask for access" and "Use another account". After signing in, people land on the page they wanted, not on the home page.
+If even the existence of the page is a secret, say only "Page not found".
 
 **Separate destructive actions**
 Rule: keep Delete and similar actions away from everyday buttons and style them differently.
@@ -708,6 +755,11 @@ Rule: buttons shrink slightly while pressed, so every tap feels physical.
 Example: "Add to cart" scales down a little while held and springs back on release.
 CSS: .btn:active { transform: scale(.96); }
 
+**Values louder than labels**
+Rule: people come for the value, so the label is smaller and quieter than what it describes. Drop the label when the value explains itself.
+Example: a small grey "Order total" above a large "$128.40". "maya@mail.com" needs no "Email:" in front, and "12 left" says more than "Stock: 12".
+CSS: dt { font-size: .8125rem; color: var(--text-3); } dd { margin: 0; font-size: 1.25rem; font-weight: 500; } Labels of form fields are different: they stay easy to read.
+
 **Quiet decimals**
 Rule: in large money figures, show the cents in a lighter shade so the main number reads first.
 Example: $1,842 in full color with .56 in a lighter grey.
@@ -729,6 +781,11 @@ Rule: dark themes use a very dark grey background with slightly lighter surfaces
 Example: the page is #121212 and cards are #1e1e1e; on #000000 the card shadows would disappear.
 CSS: --bg: #121212; --surface: #1e1e1e; --text: #ededed;
 Calm the colors too: very bright colors glare on dark, so make the accent a little softer or lighter in dark mode and check its contrast again. Example: pure blue #0000ff becomes a softer blue like #7c9cff.
+
+**A font with every letter you need**
+Rule: before choosing a font, check four things: its license allows websites, it has every letter of the site's languages, it has a real bold and italic, and its digits can have equal width.
+Example: type "İstanbul, 1.240,50 €, عربي, Il1 O0" in it. A missing letter is silently taken from another font and looks like a patch.
+For Arabic and Latin on one page, choose two fonts that look equally big and dark side by side. This usually means making the Arabic one a little larger.
 
 **Type that fits its size**
 Rule: letter and line spacing change with text size. Big headlines are tighter, body text is looser.
@@ -920,6 +977,25 @@ Rule: on a screen people check to see if all is well, everything normal stays gr
 Example: "Stage 2 oxygen is at 64%. Full in 9 minutes, lift-off in 38." with one orange button, "Top up oxygen". The low tank is the only other orange thing on the screen.
 When nothing is wrong, say so in one quiet line. When several things are wrong, show the most urgent one first and count the rest. Charts that compare categories keep their own colors (see Matching category colors).
 
+**The chart fits the question**
+Rule: choose the shape by what people want to know, and let the title say the answer.
+- How did it change? A line.
+- Which is bigger? Bars, longest first, unless there is a natural order such as months.
+- What is it made of? One stacked bar, or a pie with up to 5 parts.
+- Do two things go together? Dots.
+Example: "Sales up 23% since May" above a line, instead of "Sales by month" above twelve colored bars.
+Bars always start at zero, or a small difference looks huge. No 3D, and no second scale on the right side.
+
+**Show how fresh it is**
+Rule: live numbers say when they were last updated, and they say so when they stop.
+Example: "Updated 2 min ago". When the connection is lost, the numbers stay but turn grey, with "Last update 14:05, trying again".
+Build hint: compare the time inside the last message with the time now. An open connection is not proof that new data is coming.
+
+**Show what arrived**
+Rule: when one source fails, the rest of the screen still works. The missing part says so in its own place, with "Try again".
+Example: three of four shops load. The fourth card says "Could not load Store 4", and the total says "Total without Store 4".
+Never show 0 for a number that did not load, because 0 is an answer.
+
 **Matching category colors**
 Rule: each category keeps one distinct color in every chart, legend and list on the screen. This is the exception to One accent: data colors are separate from the interface accent. Pick colors that stay distinct for color-blind viewers and always pair them with a label.
 Example: Spotify is the same blue in the stacked chart, its legend and the "Streams by platform" list.
@@ -1002,6 +1078,7 @@ In reviews, open the Network tab and look for a staircase, and for one address c
 Rule: every outside service (maps, delivery prices, AI, payments) gets a time limit and a plan for when it is silent. The rest of the page never waits for it.
 Example: the delivery company does not answer within 3 seconds, so the page says "The delivery price shows in the next step" and the shopper goes on.
 Payments are different: when no answer comes, check what happened before trying again, so nobody pays twice.
+"Refused" and "no answer" need different words. Refused: "Your card was declined, nothing was charged." No answer: "We are checking your payment. Please do not pay again." Every try of one order carries the same ID, so the server can see that it is the same order.
 
 **Only what this page needs**
 Rule: a page loads the code for what is on it. Heavy parts, such as a map, an editor or a chat, load when someone opens them, and packages nobody uses are removed.
@@ -1308,11 +1385,15 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Skills for Design Engineers by Emil Kowalski, https://github.com/emilkowalski/skills, MIT License, Copyright (c) 2026 Emil Kowalski
 - Taste Skill by Leonxlnx, https://github.com/Leonxlnx/taste-skill, MIT License, Copyright (c) 2026 Leonxlnx
 - Impeccable by Paul Bakaus, https://github.com/pbakaus/impeccable, Apache License 2.0
-- Frontend Design and the Design plugin (critique, accessibility review, UX copy) by Anthropic, https://github.com/anthropics/skills and https://github.com/anthropics/knowledge-work-plugins, Apache License 2.0
+- Frontend Design, the Design plugin (critique, accessibility review, UX copy) and the Data plugin (charts) by Anthropic, https://github.com/anthropics/skills and https://github.com/anthropics/knowledge-work-plugins, Apache License 2.0
 - Rad Spacing by Nolan Perkins, https://github.com/nolanperk/rad-spacing
 - Hallmark by the Hallmark contributors, https://github.com/Nutlope/hallmark, MIT License, Copyright (c) 2026 Hallmark contributors
 - UX Engine by designmotionhq, only its public list of patterns, https://designmotionhq.com/patterns
 - UI UX Pro Max by Next Level Builder, https://github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT License, Copyright (c) 2024 Next Level Builder
+- Wondel.ai Skills (interface, typography and small interaction parts), https://github.com/wondelai/skills, MIT License, Copyright (c) 2025 Wondel.ai sp. z o.o.
+- Marketing Skills by Corey Haines (pop-ups, sign-up, upgrade screens), https://github.com/coreyhaines31/marketingskills, MIT License, Copyright (c) 2025 Corey Haines
+- ECC by Affaan Mustafa (screen states, accessibility), https://github.com/affaan-m/ECC, MIT License, Copyright (c) 2026 Affaan Mustafa
+- gstack by Garry Tan (reading time of messages), https://github.com/garrytan/gstack, MIT License, Copyright (c) 2026 Garry Tan
 
 ## Quick review checklist
 - Did we ask for the user's top three liked sites, and does the result reflect what they like about them?
@@ -1389,3 +1470,9 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Do pricing plans line up, and is everything in them readable without hovering?
 - Does all text pass the contrast minimum, and does nothing move under the finger when labels, errors or fonts change?
 - In three seconds, is it clear what is offered and what to do next, with no stock AI words and no invented proof?
+- Can people buy without an account, and is a discount from a link already in the cart?
+- Does a window nobody asked for wait for a good moment, and stay away once it is closed?
+- Do screen readers hear changes such as "Added" or "12 results"?
+- If one source fails or the connection drops, does the screen say so, without showing 0 or old numbers as new?
+- Does every chart answer its question, with bars from zero and a title that says the result?
+- Is the order of the screen still clear in greys?
