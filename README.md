@@ -13,8 +13,9 @@ Smooth Operator gives Claude a set of named rules for motion, loading states, UX
 - **Asks for direction first.** It asks for the top three websites you like and what you like about them, then writes a 5 line direction before designing.
 - **Picks motion per screen.** It chooses the patterns that fit each screen, with strict timing and easing rules and at most 1 or 2 signature animations, so nothing moves just for decoration.
 - **Applies the always-on basics.** UX basics, spacing, detail polish, loading and speed, phone fixes, real data checks and the Unslop pass go into every site.
-- **Makes slow apps fast.** It measures first and fixes the slowest step: database searches, requests that wait for each other, files sent too big, code the page does not need, and work that can wait until after the reply.
-- **Adds dashboard rules on data screens.** Lead with what changed, put the key chart first, and give every number a direction and a source.
+- **Makes slow pages fast.** It measures first and fixes the slowest step: pictures sent too big, code the page does not need, requests that wait for each other, and loaders that only flash.
+- **Opens only what it needs.** A short main file holds the rules and the checklist. The patterns sit in six topic files that Claude reads when the task calls for them.
+- **Adds dashboard rules on data screens.** Lead with what changed, put the key chart first, give every number a direction, and never show an invented number beside a real one.
 - **Avoids pages that go out of date.** Every block should fill itself from content you already publish, so nothing needs updating by hand.
 - **Keeps the brand first.** It never replaces a site's own colors or fonts. It removes the generic patterns around them, and picks colors and type only when no brand is set.
 - **Works for everyone.** The page can be used with a keyboard only, pictures have descriptions, contrast is measured and moving things can be paused.
@@ -25,26 +26,26 @@ Smooth Operator gives Claude a set of named rules for motion, loading states, UX
 
 ## What's inside
 
-The skill has 250 named patterns. Each one has a one-line rule and a concrete example, and many include a CSS snippet or build hint.
+The skill has 245 named patterns. Each one has a one-line rule and a concrete example, and many include a CSS snippet or build hint.
 
-| Section | Covers | Patterns |
-|---|---|---|
-| Global rules | Timing, easing, reduced motion, frequency of use, the 400 ms response rule | |
-| 1. Feedback and confirmation | Pulse to confirm, Button to progress, Hold to confirm | 3 |
-| 2. Continuity | Expand the same element, Origin-aware menu, The bar becomes the menu, Fly to the cart, Product switch and more | 14 |
-| 3. Micro-interactions | Toggle squash, Magnetic button, Flick to dismiss, Rubber band past the edge, Cards that lift, Cursor with a word and more | 11 |
-| 4. Attention and layout laws | Stage the focus, Fitts's law, Hick's law, Doherty threshold, Squint test, Grey first, color last, Familiar places and more | 9 |
-| 5. Detail transitions | Number odometer, Dark-mode wipe, Smooth accordion, Delete collapse, Route draw, The others step back and more | 30 |
-| 6. UX basics: buying and navigation | Sticky action bar, One primary button, Total price upfront, Buy without an account, The discount applies itself, The cart stays open, Ask at a good moment, The address remembers, Strong ending and more | 23 |
-| 7. UX basics: forms and states | Labels above inputs, Errors explain the fix, Say done only when it is done, All mistakes in one list, Pick many, act once, Works without a mouse, Say it to screen readers too, Permission when it is needed, Readable contrast and more | 32 |
-| 8. Shape and spacing | Concentric corners, Space before lines, Button proportions, Headings hug their text, Room to breathe, Room for big screens and more | 14 |
-| 9. Detail polish | Tabular numbers, Optical centering, Layered shadows, Sizes from one base, Greys from one family, Values louder than labels, A font with every letter you need, Smooth glass and more | 24 |
-| 10. Unslop pass | A list of slop signs to remove, plus One layer at a time, Three shares of color, Say what it does, Words that give AI away, One look, written down and more | 17 |
-| 11. Dashboard data | Lead with the news, Most important first, Every number has a direction, One thing needs you, The chart fits the question, Show how fresh it is, Matching category colors and more | 11 |
-| 12. Loading and speed | Fix the slowest step first, Find it fast, Ask together, Do not wait forever, Only what this page needs, Optimistic UI, The right loader for the wait and more | 28 |
-| 13. Phones | No stuck hover, Instant tap, No zoom on inputs, Right keyboard, Tables that fit a phone, Rows that snap, Big numbers on one line and more | 11 |
-| 14. Real data | Worst-case test, Ready for right to left, Pages that run themselves, Look before handing over and more | 6 |
-| 15. Photos and page rhythm | Pictures prove the words, Crop for the subject, One light, Quiet parallax, big scroll effects such as Text as a window and Cards that stack, footers and more | 17 |
+| File | Section | Some of the patterns | Count |
+|---|---|---|---|
+| `SKILL.md` | Global rules | Timing, easing, reduced motion, frequency of use, the 400 ms response rule, a list of every pattern, the checklist | |
+| `motion.md` | 1. Feedback and confirmation | Pulse to confirm, Button to progress, Hold to confirm | 3 |
+| | 2. Continuity | Expand the same element, Origin-aware menu, The bar becomes the menu, Fly to the cart, Product switch | 13 |
+| | 3. Micro-interactions | Toggle squash, Magnetic button, Flick to dismiss, Rubber band past the edge, Cards that lift | 11 |
+| | 5. Detail transitions | Number odometer, Dark-mode wipe, Smooth accordion, Delete collapse, Route draw, The others step back | 30 |
+| `ux.md` | 4. Attention and layout laws | Stage the focus, Fitts's law, Hick's law, Squint test, Familiar places, Not like an ad | 9 |
+| | 6. Buying and navigation | One primary button, Total price upfront, Buy without an account, The cart stays open, The address remembers | 23 |
+| | 7. Forms and states | Labels above inputs, Errors explain the fix, All mistakes in one list, Undo window, Works without a mouse | 28 |
+| `look.md` | 8. Shape and spacing | Consistent spacing, Concentric corners, Headings hug their text, Button proportions, Room to breathe | 12 |
+| | 9. Detail polish | Tabular numbers, Readable contrast, Sizes from one base, Greys from one family, Layered shadows, Optical centering | 28 |
+| | 10. Unslop pass | A list of slop signs to remove, One layer at a time, Three shares of color, Say what it does, Words that give AI away | 16 |
+| `data-screens.md` | 11. Dashboard data | Lead with the news, One thing needs you, No invented numbers, The chart fits the question, Show how fresh it is | 13 |
+| `speed-and-phones.md` | 12. Loading and speed | Fix the slowest step first, No loading flash, Only what this page needs, Optimistic UI, Steady controls | 23 |
+| | 13. Phones | Rearrange, don't shrink, Nothing scrolls sideways, Right keyboard, Tables that fit a phone, Rows that snap | 13 |
+| | 14. Real data | Worst-case test, Ready for right to left, Pages that run themselves, Look before handing over | 6 |
+| `landing-pages.md` | 15. Photos and page rhythm | Pictures prove the words, Crop for the subject, Quiet parallax, big scroll effects, footers | 17 |
 
 It also includes a short list of reference sites for inspiration and a quick review checklist.
 
@@ -72,7 +73,7 @@ To share it with a team through a project instead, put the inner folder in `.cla
 
 ### Other AI tools
 
-`smooth-operator/SKILL.md` is plain Markdown. You can paste it into any tool that takes custom instructions or project rules.
+Everything is plain Markdown. Paste `smooth-operator/SKILL.md` into any tool that takes custom instructions or project rules, and add the file from `smooth-operator/references` that fits the task.
 
 ## How to use
 
@@ -95,6 +96,7 @@ Tip: you can ask for any pattern by name, for example "use an origin-aware menu 
 
 ## Works well with
 
+- [appCOD](https://github.com/hypelust/appcod), for apps that are safe, fast and hard to break.
 - [SEO Scout](https://github.com/hypelust/seo-scout), for getting found on Google and in AI answers.
 - [Ads That Stick](https://github.com/hypelust/ads-that-stick), for social media ads people remember.
 - [Boost Your Mac](https://github.com/hypelust/boostyourmac), for a clean and quick Mac without a paid cleaner app.
@@ -117,6 +119,11 @@ Other rules are based on ideas from these skills, rewritten in our own words:
 - [Hallmark](https://github.com/Nutlope/hallmark) by the Hallmark contributors, MIT License
 - [UX Engine](https://designmotionhq.com/patterns) by designmotionhq, only its public list of patterns
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by Next Level Builder, MIT License
+- [Wondel.ai Skills](https://github.com/wondelai/skills) by Wondel.ai, MIT License
+- [Marketing Skills](https://github.com/coreyhaines31/marketingskills) by Corey Haines, MIT License
+- [ECC](https://github.com/affaan-m/ECC) by Affaan Mustafa, MIT License
+- [gstack](https://github.com/garrytan/gstack) by Garry Tan, MIT License
+- [Uberdesigner Skills](https://github.com/seanaiux/uberdesigner-skills), Apache License 2.0
 
 ## License
 
