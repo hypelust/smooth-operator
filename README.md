@@ -25,7 +25,7 @@ Smooth Operator gives Claude a set of named rules for motion, loading states, UX
 
 ## What's inside
 
-The skill has 236 named patterns. Each one has a one-line rule and a concrete example, and many include a CSS snippet or build hint.
+The skill has 250 named patterns. Each one has a one-line rule and a concrete example, and many include a CSS snippet or build hint.
 
 | Section | Covers | Patterns |
 |---|---|---|
@@ -33,14 +33,14 @@ The skill has 236 named patterns. Each one has a one-line rule and a concrete ex
 | 1. Feedback and confirmation | Pulse to confirm, Button to progress, Hold to confirm | 3 |
 | 2. Continuity | Expand the same element, Origin-aware menu, The bar becomes the menu, Fly to the cart, Product switch and more | 14 |
 | 3. Micro-interactions | Toggle squash, Magnetic button, Flick to dismiss, Rubber band past the edge, Cards that lift, Cursor with a word and more | 11 |
-| 4. Attention and layout laws | Stage the focus, Fitts's law, Hick's law, Doherty threshold, Squint test, Familiar places and more | 8 |
+| 4. Attention and layout laws | Stage the focus, Fitts's law, Hick's law, Doherty threshold, Squint test, Grey first, color last, Familiar places and more | 9 |
 | 5. Detail transitions | Number odometer, Dark-mode wipe, Smooth accordion, Delete collapse, Route draw, The others step back and more | 30 |
-| 6. UX basics: buying and navigation | Sticky action bar, One primary button, Total price upfront, The cart stays open, Pricing that fits the product, The address remembers, Strong ending and more | 18 |
-| 7. UX basics: forms and states | Labels above inputs, Errors explain the fix, Say done only when it is done, All mistakes in one list, Pick many, act once, Works without a mouse, Readable contrast and more | 29 |
+| 6. UX basics: buying and navigation | Sticky action bar, One primary button, Total price upfront, Buy without an account, The discount applies itself, The cart stays open, Ask at a good moment, The address remembers, Strong ending and more | 23 |
+| 7. UX basics: forms and states | Labels above inputs, Errors explain the fix, Say done only when it is done, All mistakes in one list, Pick many, act once, Works without a mouse, Say it to screen readers too, Permission when it is needed, Readable contrast and more | 32 |
 | 8. Shape and spacing | Concentric corners, Space before lines, Button proportions, Headings hug their text, Room to breathe, Room for big screens and more | 14 |
-| 9. Detail polish | Tabular numbers, Optical centering, Layered shadows, Sizes from one base, Greys from one family, Smooth glass and more | 22 |
+| 9. Detail polish | Tabular numbers, Optical centering, Layered shadows, Sizes from one base, Greys from one family, Values louder than labels, A font with every letter you need, Smooth glass and more | 24 |
 | 10. Unslop pass | A list of slop signs to remove, plus One layer at a time, Three shares of color, Say what it does, Words that give AI away, One look, written down and more | 17 |
-| 11. Dashboard data | Lead with the news, Most important first, Every number has a direction, One thing needs you, Matching category colors and more | 8 |
+| 11. Dashboard data | Lead with the news, Most important first, Every number has a direction, One thing needs you, The chart fits the question, Show how fresh it is, Matching category colors and more | 11 |
 | 12. Loading and speed | Fix the slowest step first, Find it fast, Ask together, Do not wait forever, Only what this page needs, Optimistic UI, The right loader for the wait and more | 28 |
 | 13. Phones | No stuck hover, Instant tap, No zoom on inputs, Right keyboard, Tables that fit a phone, Rows that snap, Big numbers on one line and more | 11 |
 | 14. Real data | Worst-case test, Ready for right to left, Pages that run themselves, Look before handing over and more | 6 |
