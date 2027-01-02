@@ -160,6 +160,12 @@ Build hint: phones already do this for normal page scrolling, so leave that nati
 Rule: celebratory actions can feel rewarding, used sparingly.
 Example: tap the heart, it fills like a glass of liquid, sloshes once, then settles.
 
+**Cards that lift**
+Rule: a card that can be clicked grows by only 1% under the mouse, its shadow gets a little deeper, and the move starts at once. At 5% it jumps at the reader.
+Example: on Apple's store page, checked in January 2027, a 400 px wide product card grows 2 px on each side in 0.3 seconds.
+CSS: .card { box-shadow: 2px 4px 12px rgb(0 0 0 / .08); transition: transform 300ms cubic-bezier(0, 0, .5, 1), box-shadow 300ms cubic-bezier(0, 0, .5, 1); } @media (hover: hover) and (pointer: fine) { .card:hover { transform: scale(1.01); box-shadow: 2px 4px 16px rgb(0 0 0 / .16); } } With reduced motion only the shadow changes.
+One frame in, this curve has done 10% of the move and ease-in-out less than 1%, so it feels instant. Give all cards of a kind the same move, never together with 3D tilt. A box that leads nowhere does not move.
+
 **Cursor with a word**
 Rule: over a picture or a row that can be dragged, a small label follows the mouse and says what a click does. Only with a real mouse, and only where the picture does not say it already.
 Example: over a photo in a gallery the label reads "View", over a sideways row it reads "Drag".
@@ -393,6 +399,11 @@ Rule: let users get back to what they looked at.
 Example: a "Recently viewed" row on the home page and on product pages.
 Unfinished work too: a half filled form or cart is still there when they return, with "Continue your order".
 
+**The address remembers**
+Rule: filters, the open tab, the search and the page number are part of the page's address, so Back, a reload and a shared link show the same thing.
+Example: someone filters shoes by size 42 and under $100, and sends the link. The friend sees the same list, not the whole shop.
+Build hint: ?size=42&max=100 in the address, with history.pushState for a new step and replaceState for small changes, such as typing. Never put personal details or secret codes in it.
+
 **Preserve scroll position**
 Rule: going back returns the user to where they were.
 Example: open a product from a long list, press back, and the list is at the same spot, not the top.
@@ -443,6 +454,16 @@ Example: "15 jan 2026" becomes "15 January 2026", and spaces or dashes in a card
 **Keep what was typed**
 Rule: a failed submit never empties the form, and a second tap never sends it twice.
 Example: the card is declined, the name and address stay filled in, only the card field asks for attention, and tapping "Pay" twice charges once.
+
+**All mistakes in one list**
+Rule: when a long form fails, a short list at the top says how many things need fixing. Each line gives the fix and jumps to its field, and the same message stays next to the field.
+Example: "2 things to fix. Email: add the part after the @. Date: choose a day after today." A tap on the second line puts the cursor in the date.
+Build hint: the list has tabindex="-1" and gets the focus after the failed send, so keyboards and screen readers land on it. In a form with one or two fields, move the focus to the first wrong field instead.
+
+**Leave without losing**
+Rule: closing a window or a page never silently throws away changes that are not saved. Keep a draft, or ask once with clear buttons: "Keep editing" and "Discard changes".
+Example: someone taps outside a half-written listing. The window stays open and asks, instead of closing with ten minutes of work.
+Ask only when something was really changed.
 
 **Say done only when it is done**
 Rule: a form says "Sent", "Booked" or "You're on the list" only after the server confirms it. A form that is not connected yet shows no success message, and the handover says what is still missing.
@@ -696,6 +717,12 @@ The unit can whisper too: in "48,250 EUR" or "$24 / month" the unit is about 40%
 Rule: the parts browsers style by default also belong to the brand: selected text, the typing cursor, checkboxes and link underlines.
 Example: selecting text on a green brand's site shows a soft green highlight instead of the default blue.
 CSS: ::selection { background: var(--accent-soft); } :root { accent-color: var(--accent); caret-color: var(--accent); } a { text-underline-offset: .2em; }
+
+**Greys from one family**
+Rule: all greys on a site carry the same small hint of one color. A bluish grey next to a brownish one looks dirty, even when nobody can say why.
+Example: Apple's text greys, #1d1d1f and #6e6e73, have 2 to 5 points more blue than red and green. Nobody sees blue, only a cooler, cleaner page. A bakery with a warm brown brand lets its greys lean warm.
+CSS: keep the hue and change only the lightness: --grey-900: oklch(23% .004 286); --grey-600: oklch(54% .008 286); --grey-100: oklch(97% .003 286); For warm greys use a hue of about 60.
+Plain grey is fine too, as long as all of them are plain. Apple's lighter #86868b has only 3.6:1 on white, so keep it away from small text.
 
 **Dark grey, not black**
 Rule: dark themes use a very dark grey background with slightly lighter surfaces on top, so cards and shadows stay visible, and off-white text instead of pure white. Brand first: keep pure black when it is a deliberate brand choice, and separate the layers with Alpha borders.
@@ -1285,6 +1312,7 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Rad Spacing by Nolan Perkins, https://github.com/nolanperk/rad-spacing
 - Hallmark by the Hallmark contributors, https://github.com/Nutlope/hallmark, MIT License, Copyright (c) 2026 Hallmark contributors
 - UX Engine by designmotionhq, only its public list of patterns, https://designmotionhq.com/patterns
+- UI UX Pro Max by Next Level Builder, https://github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT License, Copyright (c) 2024 Next Level Builder
 
 ## Quick review checklist
 - Did we ask for the user's top three liked sites, and does the result reflect what they like about them?
@@ -1303,6 +1331,9 @@ Some of the global rules and rules in sections 3 to 15 are based on ideas from t
 - Is the first line clear about what it is, with any slogan below it?
 - Is there at most one big scroll effect, and does the page work without it, with the keyboard and on a phone?
 - Does the footer hold what people look for there, and is the end of the page never hidden behind a fixed bar?
+- Do Back, a reload and a shared link keep the filters and the open tab?
+- After a failed form, is there one list of what to fix, and is unsaved work never lost?
+- Do cards lift by about 1% instead of jumping, and do all greys lean to the same side?
 - Do forms have labels above inputs, inline validation and errors that explain the fix?
 - Do empty, selected, disabled and error states explain themselves?
 - Do nested rounded corners follow the concentric rule?
